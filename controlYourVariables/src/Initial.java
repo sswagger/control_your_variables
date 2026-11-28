@@ -1,6 +1,6 @@
 /**
  * Opens terminal and executes Main.java based on the current file path
- * Operates on Windows only
+ * Operates on Windows and macOS
 **/
 
 //=== IMPORTED MODULES ===\\
@@ -16,14 +16,22 @@ public class Initial {
 			String currPath = System.getProperty("user.dir");
 			String separator = FileSystems.getDefault().getSeparator();
 
-			// create processBuilder and double check that it is a Windows OS
+			// create processBuilder and check OS
 			ProcessBuilder processBuilder = new ProcessBuilder();
 			if (System.getProperty("os.name").toLowerCase().contains("win")) {
 				// create "folder path" Strings
-				String classPath = currPath + separator + "out" + separator + "production" + separator + "controlYourVariables";
-				String javaFile = "." + separator + "controlYourVariables" + separator + "src" + separator + "Main.java";
+				String classPath = currPath + separator + "out" + separator + "production" + separator + "control_your_variables";
 				// create command with arguments
-				processBuilder.command("cmd", "/C", "start cmd.exe -ArgumentList \"/k java -cp \"" + classPath + ";lib" + separator + "*\" \"" + javaFile + "\""); // Windows
+				processBuilder.command("cmd", "/C", "start cmd.exe -ArgumentList \"/k java -cp \\\"" + classPath + ";lib" + separator + "*\\\" Main\"");
+			}
+			else if (System.getProperty("os.name").toLowerCase().contains("mac")) {
+				// create "folder path" Strings
+				String classPath = currPath + separator + "out" + separator + "production" + separator + "control_your_variables";
+				// create AppleScript to open Terminal and run Java command
+				String appleScript = "tell application \"Terminal\"\n" +
+					"    do script \"cd '" + currPath + "' && java -cp '" + classPath + ":lib/*' Main\"\n" +
+					"end tell";
+				processBuilder.command("osascript", "-e", appleScript);
 			}
 			// execute commands in terminal
 			processBuilder.start();
@@ -36,8 +44,7 @@ public class Initial {
 				for (StackTraceElement stackItem : e.getStackTrace()) {
 					writer.write(stackItem.toString());
 				}
-			}
-			catch (IOException exception) {
+			} catch (IOException exception) {
 				assert true;
 			}
 		}

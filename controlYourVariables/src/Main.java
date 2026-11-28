@@ -14,6 +14,7 @@ public class Main extends inputBase {
 	//=== MAIN FUNCTION ===\\
 	public static void main(String[] args) {
 		// give a basic overview of the game
+		clearScreen();
 		System.out.println("Welcome to Control Your Variables!\n");
 		System.out.println("""
 				The King of Wealthyland is concerned about Wealthyton (a major section of his country).
